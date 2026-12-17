@@ -46,5 +46,9 @@ window.SITE_CONFIG = {
   },
 
   /** ICP 备案号（正式域名页脚展示；GitHub Pages 预览也保持同一站点信息） */
-  icp: "京ICP备2026049830号-1"
+  icp: "京ICP备2026049830号-1",
+
+  /** 公安联网备案号与全国互联网安全管理服务平台查询链接（页脚展示） */
+  psb: "京公网安备11010802049956号",
+  psbUrl: "https://beian.mps.gov.cn/#/query/webSearch?code=11010802049956"
 };

@@ -20,7 +20,7 @@
   </script>
   <noscript><link id="siteIcon" rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="https://dingyivac.com/assets/brand/dingyi-favicon.ico?v=20261031"></noscript>
   <!-- 绝对地址仅供无 JS 使用；正常浏览器直接按本次部署根路径创建样式链接。 -->
-  <noscript><link id="siteStyles" rel="stylesheet" href="https://dingyivac.com/css/style.css?v=20261031-logo2" data-site-path="css/style.css?v=20261031-logo2"></noscript>
+  <noscript><link id="siteStyles" rel="stylesheet" href="https://dingyivac.com/css/style.css?v=20261217-psb1" data-site-path="css/style.css?v=20261217-psb1"></noscript>
   <script>
     (function (document, siteUrl) {
       "use strict";
@@ -34,7 +34,7 @@
       var siteStyles = document.createElement("link");
       siteStyles.id = "siteStyles";
       siteStyles.rel = "stylesheet";
-      siteStyles.setAttribute("data-site-path", "css/style.css?v=20261031-logo2");
+      siteStyles.setAttribute("data-site-path", "css/style.css?v=20261217-psb1");
       siteStyles.href = siteUrl(siteStyles.getAttribute("data-site-path"));
       document.head.appendChild(siteStyles);
     }(document, window.__DINGYI_SITE_URL__));
@@ -141,11 +141,14 @@
     </div>
     <div class="footer-bottom container">
       <span>© <span id="year">2026</span> 北京鼎熠科技有限公司 版权所有</span>
-      <a data-config="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026049830号-1</a>
+      <div class="footer-filings">
+        <a data-config="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026049830号-1</a>
+        <a class="footer-psb" data-config-href="psbUrl" href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802049956" target="_blank" rel="noopener noreferrer"><img data-site-image="assets/brand/mps-beian.png" alt="" width="16" height="16" decoding="async"><noscript><img src="https://dingyivac.com/assets/brand/mps-beian.png" alt="" width="16" height="16"></noscript><span data-config="psb">京公网安备11010802049956号</span></a>
+      </div>
     </div>
   </footer>
 
-  <script id="siteRuntimeLoader" data-site-scripts="js/site-config.js?v=20260825-contact1 js/main.js?v=20260825-contact1">
+  <script id="siteRuntimeLoader" data-site-scripts="js/site-config.js?v=20261217-psb1 js/main.js?v=20261217-psb1">
     (function (window, document) {
       "use strict";
       var loader = document.currentScript;

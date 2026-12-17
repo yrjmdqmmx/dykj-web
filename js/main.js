@@ -180,12 +180,14 @@
     // 允许空字符串覆盖（如未备案时清除备案号占位）
     if (key in cfg && cfg[key] != null) el.textContent = cfg[key];
   });
-  // tel: / mailto: 链接
+  // tel: / mailto: / https: 链接；其余配置项仅接受 https 地址，否则保留 HTML 中的静态 href
   doc.querySelectorAll("[data-config-href]").forEach(function (el) {
     var key = el.getAttribute("data-config-href");
-    if (!cfg[key]) return;
-    if (key === "phone" || key === "mobile") el.setAttribute("href", "tel:" + cfg[key].replace(/[^\d+]/g, ""));
-    if (key === "email") el.setAttribute("href", "mailto:" + cfg[key]);
+    var value = cfg[key];
+    if (!value || typeof value !== "string") return;
+    if (key === "phone" || key === "mobile") el.setAttribute("href", "tel:" + value.replace(/[^\d+]/g, ""));
+    else if (key === "email") el.setAttribute("href", "mailto:" + value);
+    else if (/^https:\/\/[^\s\/?#]+(?:[\/?#]\S*)?$/i.test(value)) el.setAttribute("href", value);
   });
 
   /* ---------- 留言表单 ----------

@@ -17,6 +17,7 @@ REQUIRED = (
     "index.html",
     "assets/img/hero-helium.jpg",
     "assets/brand/dingyi-favicon.ico",
+    "assets/brand/mps-beian.png",
 )
 
 EXCLUDED = (

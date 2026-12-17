@@ -641,10 +641,14 @@ img[data-site-image]:not([src]) { display: none; }
 .footer-bottom {
   border-top: 1px solid var(--line-dark);
   padding: 22px 0; font-size: 12px; color: #98a6ba;
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
 }
 .footer-bottom a { color: #98a6ba; }
 .footer-bottom a:hover { color: var(--teal-400); }
+.footer-filings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.footer-filings a { white-space: nowrap; }
+.footer-psb { display: inline-flex; align-items: center; gap: 6px; }
+.footer-psb img { width: 16px; height: 16px; flex: none; object-fit: contain; }
 
 /* ---------- 回到顶部 ---------- */
 
@@ -694,6 +698,12 @@ img[data-site-image]:not([src]) { display: none; }
   .main-nav a { padding-inline: 10px; font-size: 14px; }
   .main-nav a::after { left: 10px; right: 10px; }
   .main-nav .nav-cta { margin-left: 6px; padding-inline: 14px; }
+}
+
+/* 页脚备案行右端为固定的「回到顶部」按钮（right 26px + 宽 46px）留出间距，
+   避免滚到底部时按钮压住备案号；1440px 及以上容器外边距已足够。 */
+@media (min-width: 621px) and (max-width: 1439px) {
+  .footer-bottom { padding-right: 60px; }
 }
 
 @media (max-width: 1080px) {
@@ -747,6 +757,7 @@ img[data-site-image]:not([src]) { display: none; }
   .biz-grid, .case-grid, .brand-grid, .adv-grid, .pcat-grid, .form-grid { grid-template-columns: 1fr; }
   .logo-wall, .logo-wall.cols-4 { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; gap: 34px; padding: 56px 0 40px; }
+  .footer-bottom, .footer-filings { flex-direction: column; align-items: flex-start; gap: 6px; }
 
   .intro-media .im-float { border-width: 3px; }
   .brand-link { gap: 10px; }

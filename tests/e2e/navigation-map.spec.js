@@ -146,7 +146,10 @@ test.describe("navigation and deployment paths", () => {
     await expect.poll(() => page.evaluate(() => window.SITE_CONFIG?.company)).toBe("北京鼎熠科技有限公司");
     await expect.poll(() => page.locator("img[data-site-image]").evaluateAll((images) =>
       images.map((image) => ({ src: image.src, width: image.naturalWidth }))
-    )).toEqual(Array(2).fill({ src: new URL("/assets/brand/dingyi-logo.jpg", baseURL).href, width: 1280 }));
+    )).toEqual([
+      ...Array(2).fill({ src: new URL("/assets/brand/dingyi-logo.jpg", baseURL).href, width: 1280 }),
+      { src: new URL("/assets/brand/mps-beian.png", baseURL).href, width: 62 }
+    ]);
     await expectBrandFavicon(page, new URL("/assets/brand/dingyi-favicon.ico?v=20261031", baseURL).href);
 
     await routeGitHubProjectSite(page);
@@ -161,7 +164,10 @@ test.describe("navigation and deployment paths", () => {
     await expect.poll(() => page.evaluate(() => window.SITE_CONFIG?.company)).toBe("北京鼎熠科技有限公司");
     await expect.poll(() => page.locator("img[data-site-image]").evaluateAll((images) =>
       images.map((image) => ({ src: image.src, width: image.naturalWidth }))
-    )).toEqual(Array(2).fill({ src: "https://yrjmdqmmx.github.io/dykj-web/assets/brand/dingyi-logo.jpg", width: 1280 }));
+    )).toEqual([
+      ...Array(2).fill({ src: "https://yrjmdqmmx.github.io/dykj-web/assets/brand/dingyi-logo.jpg", width: 1280 }),
+      { src: "https://yrjmdqmmx.github.io/dykj-web/assets/brand/mps-beian.png", width: 62 }
+    ]);
     await expectBrandFavicon(page, "https://yrjmdqmmx.github.io/dykj-web/assets/brand/dingyi-favicon.ico?v=20261031");
   });
 });

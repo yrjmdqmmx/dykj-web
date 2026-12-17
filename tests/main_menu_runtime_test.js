@@ -44,7 +44,7 @@ class MediaQueryStub extends EventTargetStub {
   }
 }
 
-function createRuntime() {
+function createRuntime(options = {}) {
   const documentTarget = new EventTargetStub();
   const windowTarget = new EventTargetStub();
   const mobileQuery = new MediaQueryStub(true);
@@ -61,6 +61,8 @@ function createRuntime() {
     },
     querySelectorAll(selector) {
       if (selector === ".main-nav a") return navLinks;
+      if (selector === "[data-config]") return options.configElements || [];
+      if (selector === "[data-config-href]") return options.hrefElements || [];
       return [];
     },
     addEventListener: documentTarget.addEventListener.bind(documentTarget)
@@ -92,7 +94,7 @@ function createRuntime() {
 
   const window = {
     scrollY: 0,
-    SITE_CONFIG: {},
+    SITE_CONFIG: options.siteConfig || {},
     matchMedia(query) {
       return query === "(max-width: 900px)" ? mobileQuery : reduceQuery;
     },
@@ -113,6 +115,48 @@ function createRuntime() {
   }, { filename: "js/main.js" });
 
   return { document, header, mobileQuery, navLinks, navToggle };
+}
+
+function createConfigElement(attributes, textContent = "") {
+  const values = new Map(Object.entries(attributes));
+  return {
+    textContent,
+    getAttribute(name) { return values.has(name) ? values.get(name) : null; },
+    setAttribute(name, value) { values.set(name, String(value)); }
+  };
+}
+
+const PSB_URL = "https://beian.mps.gov.cn/#/query/webSearch?code=11010802049956";
+
+function testConfigHydrationFillsPsbTextAndHttpsLink() {
+  const psbLabel = createConfigElement({ "data-config": "psb" }, "static");
+  const psbLink = createConfigElement({ "data-config-href": "psbUrl", href: "https://static.example/" });
+  const phoneLink = createConfigElement({ "data-config-href": "phone", href: "#" });
+  const emailLink = createConfigElement({ "data-config-href": "email", href: "#" });
+  createRuntime({
+    siteConfig: {
+      psb: "京公网安备11010802049956号",
+      psbUrl: PSB_URL,
+      phone: "189-1179-6197",
+      email: "zqairtop@163.com"
+    },
+    configElements: [psbLabel],
+    hrefElements: [psbLink, phoneLink, emailLink]
+  });
+
+  assert.equal(psbLabel.textContent, "京公网安备11010802049956号");
+  assert.equal(psbLink.getAttribute("href"), PSB_URL);
+  assert.equal(phoneLink.getAttribute("href"), "tel:18911796197");
+  assert.equal(emailLink.getAttribute("href"), "mailto:zqairtop@163.com");
+}
+
+function testConfigHydrationKeepsStaticHrefForUnsafeOrMissingUrls() {
+  const rejected = ["javascript:alert(1)", "http://beian.mps.gov.cn/", "https://", "https:///query", "https://beian .mps.gov.cn/", "", undefined, 42];
+  for (const psbUrl of rejected) {
+    const psbLink = createConfigElement({ "data-config-href": "psbUrl", href: PSB_URL });
+    createRuntime({ siteConfig: { psbUrl }, hrefElements: [psbLink] });
+    assert.equal(psbLink.getAttribute("href"), PSB_URL, `unexpected href for ${String(psbUrl)}`);
+  }
 }
 
 function testOpeningMenuMovesFocusIntoNavigation() {
@@ -139,3 +183,7 @@ testOpeningMenuMovesFocusIntoNavigation();
 process.stdout.write("ok - opening menu focuses first navigation link\n");
 testDesktopBreakpointClosesMobileMenu();
 process.stdout.write("ok - desktop breakpoint closes mobile menu\n");
+testConfigHydrationFillsPsbTextAndHttpsLink();
+process.stdout.write("ok - config hydration fills PSB text and https link\n");
+testConfigHydrationKeepsStaticHrefForUnsafeOrMissingUrls();
+process.stdout.write("ok - config hydration keeps static href for unsafe or missing URLs\n");

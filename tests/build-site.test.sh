@@ -93,6 +93,13 @@ assert_exists "$OUTPUT_DIR/css"
 assert_exists "$OUTPUT_DIR/js"
 assert_exists "$OUTPUT_DIR/assets"
 
+# 页脚公安备案徽标必须原样进入部署产物（全部 7 个页面都会引用它）
+PSB_BADGE="assets/brand/mps-beian.png"
+assert_exists "$OUTPUT_DIR/$PSB_BADGE"
+cmp -s "$ROOT_DIR/$PSB_BADGE" "$OUTPUT_DIR/$PSB_BADGE" || fail "build artifact differs from source: $PSB_BADGE"
+[ "$(head -c 8 "$OUTPUT_DIR/$PSB_BADGE" | od -An -tx1 | tr -d ' \n')" = "89504e470d0a1a0a" ] \
+  || fail "build artifact is not a PNG: $PSB_BADGE"
+
 if [ -e "$ROOT_DIR/.nojekyll" ]; then
   assert_exists "$OUTPUT_DIR/.nojekyll"
 fi
